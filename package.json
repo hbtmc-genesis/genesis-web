@@ -1,0 +1,9 @@
+{
+  "name": "genesis-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "npm run build && node --test src/site.test.mjs"
+  }
+}
