@@ -21,8 +21,8 @@ test('generated pages link to existing routes, section IDs, and assets', async (
 
 test('event archive links to every event and each detail displays its date', async () => {
   const archive = await read('events/index.html');
-  for (const { slug, date } of events) {
+  for (const { slug, date, registrationDeadline } of events) {
     assert.ok(archive.includes(`href="/events/${slug}/"`), slug);
-    assert.ok((await read(`events/${slug}/index.html`)).includes(`datetime="${date}"`), date);
+    assert.ok((await read(`events/${slug}/index.html`)).includes(`datetime="${date ?? registrationDeadline}"`), slug);
   }
 });

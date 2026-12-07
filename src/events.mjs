@@ -2,6 +2,26 @@ const sharkSource = 'https://www.linkedin.com/posts/dr-smiteshpadte_research-inn
 
 export const events = [
   {
+    slug: 'research-shark-tank-3',
+    title: 'Research Shark Tank 3.0',
+    registrationDeadline: '2026-12-12',
+    date: '2026-12-17',
+    dateLabel: 'Pitch date',
+    venue: 'HBT Medical College, Mumbai',
+    category: 'Medical research pitches',
+    image: 'shark-tank-3-poster.webp',
+    imageAlt: 'Black and cream Shark Tank poster showing a crowned marble statue holding a glowing light bulb.',
+    imageCaption: 'Original event poster by GENESIS, the research club at HBTMC.',
+    summary: 'Pitch a medical research idea. If shortlisted, you’ll refine it with a mentor and present it to the Sharks.',
+    details: [
+      'Use the Google Form to submit your research topic. Explain the problem, why it matters and what you want to find out. Late entries are ineligible.',
+      'Describe your methods and how you could carry out the research in practice. You can also explain what makes your approach distinctive or how it could improve patient care. Keep the pitch short and use plain language.',
+      'Mentors shortlist proposals and help selected students prepare. Each shortlisted student presents alongside their mentor on pitch day. The Sharks select projects for continued guidance from GENESIS towards publication.',
+    ],
+    registrationLabel: 'Register via Google Form',
+    registration: 'https://forms.gle/WYesv7y3NCq2yu1J6',
+  },
+  {
     slug: 'research-shark-tank-2',
     title: 'Research Shark Tank 2.0',
     date: '2024-04-20',

@@ -12,21 +12,22 @@ const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
 const arrow = '<span aria-hidden="true">↗</span>';
 const right = '<span aria-hidden="true">→</span>';
 const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date());
-const isCurrent = (event) => (event.endDate ?? event.date) >= day;
-const upcoming = events.filter(isCurrent).toSorted((a, b) => a.date.localeCompare(b.date));
-const past = events.filter((event) => !isCurrent(event)).toSorted((a, b) => b.date.localeCompare(a.date));
+const isCurrent = (event) => event.current ?? ((event.endDate ?? event.date) >= day);
+const listedDate = (event) => event.date ?? event.registrationDeadline;
+const upcoming = events.filter(isCurrent).toSorted((a, b) => listedDate(a).localeCompare(listedDate(b)));
+const past = events.filter((event) => !isCurrent(event)).toSorted((a, b) => listedDate(b).localeCompare(listedDate(a)));
 const homeEvents = [...upcoming, ...past].slice(0, 2);
 const dateFormatter = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 });
 const displayDate = (event) => {
-  const start = new Date(event.date);
+  const start = new Date(listedDate(event));
   return event.endDate
     ? dateFormatter.formatRange(start, new Date(event.endDate))
     : dateFormatter.format(start);
 };
-const dateLabel = (event) => `<time datetime="${event.date}">${displayDate(event)}</time>`;
-const eventStatus = (event) => event.date > day ? 'Upcoming event' : isCurrent(event) ? 'Happening now' : 'Past event';
+const dateLabel = (event) => `<time datetime="${listedDate(event)}">${displayDate(event)}</time>`;
+const eventStatus = (event) => event.current ? 'Current event' : event.date > day ? 'Upcoming event' : isCurrent(event) ? 'Happening now' : 'Past event';
 const brand = `<a class="brand" href="/" aria-label="GENESIS home">
   <span class="brand-logo"><img src="/assets/genesis-brand.webp" width="150" height="150" alt=""></span>
   <span class="brand-campus">HBT MEDICAL COLLEGE<span>MUMBAI</span></span>
@@ -113,7 +114,7 @@ function eventCard(event) {
     <article class="event-card">
       <div class="event-image">${cover(event)}</div>
       <div class="event-content">
-        <p class="eyebrow event-meta">${eventStatus(event)} <span>·</span> ${dateLabel(event)}</p>
+        <p class="eyebrow event-meta">${eventStatus(event)} <span>·</span> ${event.date ? '' : 'Apply by '}${dateLabel(event)}</p>
         <h3><a href="/events/${event.slug}/">${escape(event.title)}</a></h3>
         <p>${escape(event.summary)}</p>
         <span class="card-arrow" aria-hidden="true">↗</span>
@@ -237,6 +238,7 @@ const archive = layout('Events | GENESIS', 'Upcoming events and past programmes 
   </section>`);
 
 function detail(event) {
+  const registrationOpen = event.registration && isCurrent(event) && (!event.registrationDeadline || day <= event.registrationDeadline);
   return layout(`${event.title} | GENESIS`, event.summary, 'detail', `
     <article class="event-detail ${event.image ? 'photo-edition' : 'print-edition'}">
       <header class="edition-cover">
@@ -247,6 +249,8 @@ function detail(event) {
               <p class="workshop-stamp">${escape(event.category)}</p>
               <h1>${escape(event.title)}</h1>
               <p class="edition-summary">${escape(event.summary)}</p>
+              ${event.registrationDeadline ? `<p>Application deadline · <time datetime="${event.registrationDeadline}">${dateFormatter.format(new Date(event.registrationDeadline))}</time></p>` : ''}
+              ${registrationOpen ? `<a class="button" href="${escape(event.registration)}">${escape(event.registrationLabel ?? 'Register')} ${arrow}</a>` : ''}
             </div>
             <figure class="edition-art">
               ${cover(event)}
@@ -257,7 +261,7 @@ function detail(event) {
       </header>
       <div class="edition-strip">
         <dl class="wrap edition-facts">
-          <div><dt>Date</dt><dd>${dateLabel(event)}</dd></div>
+          <div><dt>${escape(event.dateLabel ?? 'Date')}</dt><dd>${event.date ? dateLabel(event) : 'To be confirmed'}</dd></div>
           <div><dt>Venue</dt><dd>${escape(event.venue)}</dd></div>
           <div><dt>Status</dt><dd>${eventStatus(event)}</dd></div>
         </dl>
@@ -268,7 +272,6 @@ function detail(event) {
           <div class="detail-copy">
           ${event.details.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}
           <div class="detail-actions">
-            ${event.registration && isCurrent(event) ? `<a class="button" href="${escape(event.registration)}">Register ${arrow}</a>` : ''}
             ${event.source ? `<a class="text-link" href="${escape(event.source)}">${escape(event.sourceLabel ?? 'Event source')} ${arrow}</a>` : ''}
             ${event.brochure ? `<a class="text-link" href="${escape(event.brochure)}">Conference brochure ${arrow}</a>` : ''}
           </div>

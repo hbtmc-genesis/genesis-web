@@ -292,6 +292,9 @@ body:has(.viewer[open]) { overflow:hidden; }
 .edition-summary { max-width:38rem; font-size:clamp(1rem,1.5vw,1.3rem); }
 .edition-art { margin:.4rem; padding:.55rem; color:var(--ink); background:var(--cream); border:2px solid; box-shadow:6px 7px var(--ink); transform:rotate(2deg); }
 .edition-art img { width:100%; height:auto; }
+.event-image img[src$="shark-tank-3-poster.webp"] { object-position:center 65%; }
+.event-detail:has(.edition-art img[src$="shark-tank-3-poster.webp"]) { --edition:#36302a; }
+.edition-art:has(img[src$="shark-tank-3-poster.webp"]) { width:min(calc(100% - .8rem),22rem); justify-self:center; }
 .edition-art figcaption { padding:.6rem .3rem .15rem; font:.75rem/1.45 var(--mono); }
 .print-edition .edition-art { transform:rotate(-2deg); }
 .edition-art .poster { aspect-ratio:1.6; height:auto; background:repeating-conic-gradient(from -10deg at 50% 57%,#772d54 0 9deg,#902f53 9deg 18deg); }
