@@ -28,7 +28,7 @@ const displayDate = (event) => {
 const dateLabel = (event) => `<time datetime="${event.date}">${displayDate(event)}</time>`;
 const eventStatus = (event) => event.date > day ? 'Upcoming event' : isCurrent(event) ? 'Happening now' : 'Past event';
 const brand = `<a class="brand" href="/" aria-label="GENESIS home">
-  <span class="brand-logo"><img src="/assets/genesis-instagram.webp" width="150" height="150" alt=""></span>
+  <span class="brand-logo"><img src="/assets/genesis-brand.webp" width="150" height="150" alt=""></span>
   <span class="brand-campus">HBT MEDICAL COLLEGE<span>MUMBAI</span></span>
 </a>`;
 
@@ -44,7 +44,7 @@ function layout(title, summary, page, content) {
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(summary)}">
   <title>${escape(title)}</title>
-  <link rel="icon" href="/assets/genesis-instagram.webp" type="image/webp">
+  <link rel="icon" href="/assets/genesis-brand.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -211,13 +211,22 @@ const activities = layout('Activities | GENESIS', 'Explore Journal Club, student
   </div>`);
 
 const archive = layout('Events | GENESIS', 'Upcoming events and past programmes from the GENESIS student research club.', 'events', `
-  <section class="page-banner">
-    <div class="wrap page-intro">
-      <p class="eyebrow"><span class="signal"></span> GENESIS · HBTMC</p>
-      <h1>Events<span>.</span></h1>
-      <p>Find what’s coming up and look back at past club events.</p>
+  <header class="event-bill">
+    <div class="wrap bill-layout">
+      <div>
+        <p class="workshop-stamp">GENESIS · HBT MEDICAL COLLEGE</p>
+        <h1>Campus <em>events</em></h1>
+        <p>Research pitches, paper presentations and student conferences at HBTMC.</p>
+      </div>
+      <figure class="bill-photo">
+        <img src="/assets/shark-tank-stage.webp" alt="A student pitches a research idea on stage at HBTMC." width="800" height="600">
+        <figcaption>Research Shark Tank 2.0 · April 2024</figcaption>
+      </figure>
     </div>
-  </section>
+  </header>
+  <nav class="activity-index" aria-label="Event sections"><div class="wrap">
+    <a href="#upcoming">Upcoming events</a><a href="#past">Past events</a>
+  </div></nav>
   <section class="wrap archive-group" aria-labelledby="upcoming">
     <h2 id="upcoming">Upcoming events</h2>
     ${upcoming.length ? `<div class="event-grid">${upcoming.map(eventCard).join('')}</div>` : `<p>No events are scheduled here yet. <a href="${instagram}">Follow GENESIS for announcements ${arrow}</a></p>`}
@@ -229,19 +238,34 @@ const archive = layout('Events | GENESIS', 'Upcoming events and past programmes 
 
 function detail(event) {
   return layout(`${event.title} | GENESIS`, event.summary, 'detail', `
-    <article class="event-detail">
-      <header class="page-banner ${event.image ? 'photo-banner' : 'print-banner'}">
-        ${event.image ? `<img class="banner-photo" src="/assets/${escape(event.image)}" alt="">` : ''}
-        <div class="wrap page-intro">
-          <a class="text-link back-link" href="/events/"><span aria-hidden="true">←</span> All events</a>
-          <p class="eyebrow"><span class="signal"></span> ${eventStatus(event)} · ${escape(event.category)}</p>
-          <h1>${escape(event.title)}</h1>
-          <p>${escape(event.summary)}</p>
+    <article class="event-detail ${event.image ? 'photo-edition' : 'print-edition'}">
+      <header class="edition-cover">
+        <div class="wrap">
+          <a class="edition-back" href="/events/">← All events</a>
+          <div class="edition-layout">
+            <div>
+              <p class="workshop-stamp">${escape(event.category)}</p>
+              <h1>${escape(event.title)}</h1>
+              <p class="edition-summary">${escape(event.summary)}</p>
+            </div>
+            <figure class="edition-art">
+              ${cover(event)}
+              ${event.imageCaption ? `<figcaption>${escape(event.imageCaption)}</figcaption>` : ''}
+            </figure>
+          </div>
         </div>
       </header>
-      <div class="wrap detail-grid">
-        <div class="detail-copy">
-          <h2>About the event</h2>
+      <div class="edition-strip">
+        <dl class="wrap edition-facts">
+          <div><dt>Date</dt><dd>${dateLabel(event)}</dd></div>
+          <div><dt>Venue</dt><dd>${escape(event.venue)}</dd></div>
+          <div><dt>Status</dt><dd>${eventStatus(event)}</dd></div>
+        </dl>
+      </div>
+      <div class="wrap edition-body">
+        <section class="edition-story">
+          <h2>About the <em>event</em></h2>
+          <div class="detail-copy">
           ${event.details.map((paragraph) => `<p>${escape(paragraph)}</p>`).join('')}
           <div class="detail-actions">
             ${event.registration && isCurrent(event) ? `<a class="button" href="${escape(event.registration)}">Register ${arrow}</a>` : ''}
@@ -249,18 +273,9 @@ function detail(event) {
             ${event.brochure ? `<a class="text-link" href="${escape(event.brochure)}">Conference brochure ${arrow}</a>` : ''}
           </div>
         </div>
-        <div class="detail-side">
-          <dl class="detail-meta">
-            <div><dt>Date</dt><dd>${dateLabel(event)}</dd></div>
-            <div><dt>Venue</dt><dd>${escape(event.venue)}</dd></div>
-          </dl>
-          <figure class="detail-image">
-            ${cover(event)}
-            ${event.imageCaption ? `<figcaption>${escape(event.imageCaption)}</figcaption>` : ''}
-          </figure>
-        </div>
+        </section>
         ${event.gallery?.length ? `<section class="event-gallery" aria-label="Event photos">
-          <h2>From the day</h2>
+          <h2>From the <em>day</em></h2>
           <div>${event.gallery.map(({ file, alt }) => `<a href="/assets/${escape(file)}" data-view="${escape(event.title)}" data-alt="${escape(alt)}"><img src="/assets/${escape(file)}" alt="${escape(alt)}" width="800" height="600" loading="lazy"></a>`).join('')}</div>
         </section>` : ''}
       </div>
