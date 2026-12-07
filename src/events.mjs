@@ -2,7 +2,7 @@ const sharkSource = 'https://www.linkedin.com/posts/dr-smiteshpadte_research-inn
 
 export const events = [
   {
-    slug: 'research-shark-tank-3',
+    slug: 'research-shark-tank-4',
     title: 'HBTMC Research Shark Tank 4.0',
     registrationDeadline: '2026-12-12',
     date: '2026-12-17',
